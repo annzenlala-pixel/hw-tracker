@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="功課清單">
+<meta name="apple-mobile-web-app-title" content="Homework">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23CFF3E1'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
-<title>功課清單</title>
+<title>Homework List</title>
 <style>
   :root{
     --cream:#FFF9F1;
@@ -181,48 +181,48 @@
 <div class="wrap">
 
   <header>
-    <h1>📚 功課清單</h1>
+    <h1>📚 Homework List</h1>
     <div class="stats" id="stats"></div>
   </header>
 
-  <nav class="filters" aria-label="篩選">
-    <button class="btn blue" data-filter="all">全部</button>
-    <button class="btn yellow" data-filter="open">未完成</button>
-    <button class="btn mint" data-filter="done">已完成</button>
+  <nav class="filters" aria-label="Filter">
+    <button class="btn blue" data-filter="all">All</button>
+    <button class="btn yellow" data-filter="open">To do</button>
+    <button class="btn mint" data-filter="done">Done</button>
   </nav>
 
   <section class="list" id="list"></section>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="fab" id="fabAdd" aria-label="新增功課">＋</button>
+<button class="fab" id="fabAdd" aria-label="Add homework">＋</button>
 
 <div class="modal-backdrop" id="modal">
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <div class="sheet-grip"></div>
-    <h2 id="formTitle">新增功課</h2>
+    <h2 id="formTitle">Add homework</h2>
     <form id="form" autocomplete="off" novalidate>
       <div class="field">
-        <label for="name">功課名稱 <span class="req">*</span></label>
-        <input type="text" id="name" maxlength="100" placeholder="例如：英文作文">
+        <label for="name">Name <span class="req">*</span></label>
+        <input type="text" id="name" maxlength="100" placeholder="e.g. English essay">
       </div>
       <div class="two field">
         <div>
-          <label for="start">預期開始</label>
+          <label for="start">Start date</label>
           <input type="date" id="start">
         </div>
         <div>
-          <label for="due">繳交日期 <span class="req">*</span></label>
+          <label for="due">Due date <span class="req">*</span></label>
           <input type="date" id="due">
         </div>
       </div>
       <div class="field">
-        <label for="note">備註</label>
-        <textarea id="note" maxlength="500" placeholder="參考資料、頁數或注意事項"></textarea>
+        <label for="note">Notes</label>
+        <textarea id="note" maxlength="500" placeholder="References, page numbers, or reminders"></textarea>
       </div>
       <div class="actions">
-        <button type="button" class="btn white" id="cancelBtn">取消</button>
-        <button type="submit" class="btn mint" id="submitBtn">新增</button>
+        <button type="button" class="btn white" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn mint" id="submitBtn">Add</button>
       </div>
     </form>
   </section>
@@ -256,7 +256,7 @@
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
     } catch (e) {
-      showMsg("無法儲存，請檢查瀏覽器設定");
+      showMsg("Couldn't save. Check your browser settings.");
     }
   }
 
@@ -279,13 +279,13 @@
   }
 
   function statusOf(it) {
-    if (it.done) return { cls: "s-mint", badge: "b-mint", label: "已完成 ✿" };
+    if (it.done) return { cls: "s-mint", badge: "b-mint", label: "Done ✿" };
     const n = daysLeft(it.due);
-    if (n < 0) return { cls: "s-pink", badge: "b-pink", label: `已逾期 ${-n} 天` };
-    if (n === 0) return { cls: "s-yellow", badge: "b-peach", label: "今天截止" };
-    if (n <= 3) return { cls: "s-yellow", badge: "b-peach", label: `剩 ${n} 天` };
-    if (n <= 7) return { cls: "s-lav", badge: "b-lav", label: `還有 ${n} 天` };
-    return { cls: "s-blue", badge: "b-blue", label: `還有 ${n} 天` };
+    if (n < 0) return { cls: "s-pink", badge: "b-pink", label: `Overdue by ${-n} day(s)` };
+    if (n === 0) return { cls: "s-yellow", badge: "b-peach", label: "Due today" };
+    if (n <= 3) return { cls: "s-yellow", badge: "b-peach", label: `${n} days left` };
+    if (n <= 7) return { cls: "s-lav", badge: "b-lav", label: `${n} days left` };
+    return { cls: "s-blue", badge: "b-blue", label: `${n} days left` };
   }
 
   function sortedItems(list) {
@@ -318,7 +318,7 @@
   function render() {
     const total = items.length;
     const doneCount = items.filter((i) => i.done).length;
-    $("stats").textContent = `共 ${total} 項\n未完成 ${total - doneCount}・已完成 ${doneCount}`;
+    $("stats").textContent = `${total} total · ${total - doneCount} open · ${doneCount} done`;
 
     document.querySelectorAll("[data-filter]").forEach((b) => {
       b.classList.toggle("on", b.dataset.filter === filter);
@@ -331,7 +331,7 @@
     const list = $("list");
     if (shown.length === 0) {
       list.innerHTML = `<div class="empty">${
-        total === 0 ? "還沒有功課，點右下角「＋」新增第一筆吧 ✿" : "這個分類目前沒有項目 ✿"
+        total === 0 ? "No homework yet. Tap ＋ to add your first one ✿" : "Nothing here yet ✿"
       }</div>`;
       return;
     }
@@ -342,29 +342,29 @@
 
     shown.forEach((it) => {
       if (groups) {
-        if (!it.done && !openShown) { html += `<div class="heading">待完成</div>`; openShown = true; }
-        if (it.done && !doneShown) { html += `<div class="heading">已完成</div>`; doneShown = true; }
+        if (!it.done && !openShown) { html += `<div class="heading">To do</div>`; openShown = true; }
+        if (it.done && !doneShown) { html += `<div class="heading">Completed</div>`; doneShown = true; }
       }
       const st = statusOf(it);
       const confirming = pendingDeleteId === it.id;
       html += `
         <div class="item ${st.cls} ${it.done ? "done" : ""}" data-id="${esc(it.id)}">
-          <label class="check-wrap" aria-label="標記為完成">
+          <label class="check-wrap" aria-label="Mark as done">
             <input type="checkbox" class="check" data-act="toggle" ${it.done ? "checked" : ""}>
           </label>
           <div class="body">
             <div class="title">${esc(it.name)}</div>
             <div class="meta">
-              <span>繳交 ${esc(it.due)}</span>
-              ${it.start ? `<span>開始 ${esc(it.start)}</span>` : ""}
+              <span>Due ${esc(it.due)}</span>
+              ${it.start ? `<span>Starts ${esc(it.start)}</span>` : ""}
             </div>
             ${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}
           </div>
           <div class="side">
             <span class="badge ${st.badge}">${st.label}</span>
             <div class="row-btns">
-              <button class="btn small blue" data-act="edit">編輯</button>
-              <button class="btn small pink" data-act="delete">${confirming ? "確定刪除" : "刪除"}</button>
+              <button class="btn small blue" data-act="edit">Edit</button>
+              <button class="btn small pink" data-act="delete">${confirming ? "Confirm" : "Delete"}</button>
             </div>
           </div>
         </div>`;
@@ -376,8 +376,8 @@
   function resetForm() {
     $("form").reset();
     editingId = null;
-    $("formTitle").textContent = "新增功課";
-    $("submitBtn").textContent = "新增";
+    $("formTitle").textContent = "Add homework";
+    $("submitBtn").textContent = "Add";
   }
 
   function openModal() {
@@ -398,8 +398,8 @@
     $("start").value = it.start || "";
     $("due").value = it.due;
     $("note").value = it.note || "";
-    $("formTitle").textContent = "編輯功課";
-    $("submitBtn").textContent = "儲存";
+    $("formTitle").textContent = "Edit homework";
+    $("submitBtn").textContent = "Save";
     openModal();
   }
 
@@ -414,18 +414,18 @@
     const due = $("due").value;
     const note = $("note").value.trim();
 
-    if (!name) return showMsg("請輸入功課名稱");
-    if (!due) return showMsg("請選擇繳交日期");
-    if (!isValidDate(due) || (start && !isValidDate(start))) return showMsg("日期格式不正確");
-    if (start && start > due) return showMsg("預期開始日不能晚於繳交日期");
+    if (!name) return showMsg("Please enter a name.");
+    if (!due) return showMsg("Please choose a due date.");
+    if (!isValidDate(due) || (start && !isValidDate(start))) return showMsg("Invalid date format.");
+    if (start && start > due) return showMsg("Start date can't be after the due date.");
 
     if (editingId) {
       const it = items.find((i) => i.id === editingId);
       if (it) Object.assign(it, { name, start, due, note });
-      showMsg("已儲存修改 ✿", true);
+      showMsg("Changes saved ✿", true);
     } else {
       items.push({ id: genId(), name, start, due, note, done: false });
-      showMsg("已新增功課 ✿", true);
+      showMsg("Homework added ✿", true);
     }
     saveData();
     resetForm();
