@@ -44,22 +44,8 @@
   .wrap{max-width:560px;margin:0 auto}
   [hidden]{display:none !important}
 
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 4px 14px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 4px 14px}
   h1{margin:0;font-size:22px;font-weight:700;white-space:nowrap;flex-shrink:0}
-  .stats{font-size:13px;color:var(--muted);text-align:right;min-width:0}
-
-  /* 分頁切換 */
-  .tabs{
-    display:flex;gap:4px;margin:0 2px 14px;padding:4px;
-    background:#F2ECE3;border-radius:999px;
-  }
-  .tab{
-    flex:1;min-height:40px;padding:0 14px;border:none;border-radius:999px;
-    background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--muted);
-    cursor:pointer;white-space:nowrap;transition:background .2s ease, color .2s ease;
-  }
-  .tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(94,88,115,.12)}
-  .tab:focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
 
   /* 篩選列 */
   .filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
@@ -83,7 +69,7 @@
   .btn.small{min-height:38px;font-size:14px;padding:6px 14px}
   .btn.on{box-shadow:inset 0 2px 4px rgba(94,88,115,.20);transform:translateY(2px)}
 
-  /* 下拉觸發鈕（篩選列） */
+  /* 下拉觸發鈕 */
   .select{
     flex:1;min-width:0;min-height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);
     padding:8px 16px;border:none;border-radius:999px;background:#fff;text-align:left;
@@ -133,7 +119,6 @@
   .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .t0,.t1,.t2,.t3,.t4,.t5{background:#FFF0B3;color:#8A6A00}
   .tag.none{background:#F2ECE3;color:#9C96B2}
-  .tag.stage{background:var(--lavender);color:#6A4FA8}
 
   .note{
     margin-top:8px;font-size:14px;color:var(--ink);background:#F8F5FF;
@@ -146,42 +131,9 @@
   .b-lav{background:var(--lavender);color:#6A4FA8}
   .b-mint{background:var(--mint);color:#2E7D57}
   .b-blue{background:var(--blue);color:#2F6F93}
-  .b-gray{background:var(--line);color:var(--muted)}
   .row-btns{display:flex;gap:6px}
 
   .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:15px}
-
-  /* 考試卡片 */
-  .exam-card{
-    background:var(--paper);border-radius:20px;box-shadow:var(--shadow);
-    padding:14px 14px 14px 16px;border-left:8px solid var(--yellow-deep);
-  }
-  .exam-head{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-  .progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}
-  .progress i{display:block;height:100%;background:var(--mint-deep);border-radius:999px;transition:width .3s ease}
-  .progress-text{font-size:12px;color:var(--muted);margin-top:4px}
-  .exam-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
-
-  /* 檢查清單 */
-  .checklist{margin-top:10px;border-top:2px dashed var(--line);padding-top:4px}
-  .stage-h{font-size:13px;color:var(--muted);font-weight:700;margin:12px 0 4px}
-  .task{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
-  .task.done .text{text-decoration:line-through;color:var(--muted)}
-  .task-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:9px}
-  .task .text{word-break:break-word}
-  .task-stage-btn{
-    font:inherit;font-size:12px;font-weight:700;border:none;border-radius:999px;cursor:pointer;
-    padding:3px 10px;min-height:28px;background:var(--lavender);color:#6A4FA8;
-  }
-  .task-btns{display:flex;flex-direction:column;gap:4px;flex-shrink:0;padding-top:2px}
-  .task-btns .btn.small{min-height:34px;padding:4px 10px;font-size:13px}
-  .task-edit{width:100%;min-height:40px;font-size:15px;padding:6px 10px;border-radius:12px}
-  .check-wrap.sm{width:40px;height:40px;margin-left:0}
-  .task-add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .task-add input{flex:1 1 140px;min-width:0}
-  .task-add .btn{flex-shrink:0}
-
-  .no-courses{text-align:center;color:var(--muted);padding:18px 0;font-size:14px}
 
   /* 懸浮新增按鈕 */
   .fab{
@@ -226,6 +178,10 @@
   textarea{resize:none;min-height:76px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+  .link-btn{
+    font:inherit;font-size:14px;font-weight:600;border:none;background:none;color:var(--ink);
+    min-height:44px;padding:0 6px;cursor:pointer;
+  }
 
   /* 課程管理 */
   .course-form{display:flex;gap:8px;margin-bottom:16px}
@@ -240,12 +196,9 @@
   .course-row .count{font-size:12px;color:var(--muted);white-space:nowrap}
   .course-row .row-btns{flex-shrink:0}
   .course-warn{font-size:13px;color:#A8405F;background:var(--pink);border-radius:12px;padding:8px 12px;margin-top:4px}
-  .link-btn{
-    font:inherit;font-size:14px;font-weight:600;border:none;background:none;color:var(--ink);
-    min-height:44px;padding:0 6px;cursor:pointer;
-  }
+  .no-courses{text-align:center;color:var(--muted);padding:18px 0;font-size:14px}
 
-  /* 粉彩選單（底部彈窗） */
+  /* 粉彩下拉選單 */
   .option-list{display:flex;flex-direction:column;gap:10px}
   .option{
     display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;
@@ -272,7 +225,6 @@
     font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;
     min-height:120px;margin-bottom:8px;word-break:break-all;
   }
-  #backupBtn{flex-shrink:0}
 
   /* 上方浮動訊息 */
   .toast{
@@ -295,33 +247,22 @@
 <div class="wrap">
 
   <header>
-    <h1 id="pageTitle">📚 Homework List</h1>
+    <h1>📚 Homework List</h1>
     <button type="button" class="btn lavender small" id="backupBtn">Backup</button>
   </header>
 
-  <nav class="tabs" aria-label="Pages">
-    <button class="tab on" data-page="homework">Homework</button>
-    <button class="tab" data-page="exams">Exam Prep</button>
+  <nav class="filters" aria-label="Status filter">
+    <button class="btn blue" data-filter="all">All</button>
+    <button class="btn yellow" data-filter="open">To do</button>
+    <button class="btn mint" data-filter="done">Done</button>
   </nav>
 
-  <!-- 第一頁：功課 -->
-  <div id="pageHome">
-    <nav class="filters" aria-label="Status filter">
-      <button class="btn blue" data-filter="all">All</button>
-      <button class="btn yellow" data-filter="open">To do</button>
-      <button class="btn mint" data-filter="done">Done</button>
-    </nav>
-    <div class="toolbar">
-      <button type="button" class="select" id="courseFilter" aria-haspopup="listbox">All courses ▾</button>
-      <button class="btn lavender" id="manageCoursesBtn">Courses</button>
-    </div>
-    <section class="list" id="list"></section>
+  <div class="toolbar">
+    <button type="button" class="select" id="courseFilter" aria-haspopup="listbox">All courses ▾</button>
+    <button class="btn lavender" id="manageCoursesBtn">Courses</button>
   </div>
 
-  <!-- 第二頁：大考前必做事項 -->
-  <div id="pageExams" hidden>
-    <section class="list" id="examList"></section>
-  </div>
+  <section class="list" id="list"></section>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -358,32 +299,6 @@
       <div class="actions">
         <button type="button" class="btn white" id="cancelBtn">Cancel</button>
         <button type="submit" class="btn mint" id="submitBtn">Add</button>
-      </div>
-    </form>
-  </section>
-</div>
-
-<!-- 新增 / 編輯考試 -->
-<div class="modal-backdrop" id="examModal">
-  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="examFormTitle">
-    <div class="sheet-grip"></div>
-    <h2 id="examFormTitle">Add exam</h2>
-    <form id="examForm" autocomplete="off" novalidate style="margin-top:14px">
-      <div class="field">
-        <label for="examName">Exam name <span class="req">*</span></label>
-        <input type="text" id="examName" maxlength="100" placeholder="e.g. Midterm, Final Exam">
-      </div>
-      <div class="field">
-        <label>Course</label>
-        <button type="button" class="select-field" id="examCourse" aria-haspopup="listbox">No course ▾</button>
-      </div>
-      <div class="field">
-        <label for="examDate">Exam date <span class="req">*</span></label>
-        <input type="date" id="examDate">
-      </div>
-      <div class="actions">
-        <button type="button" class="btn white" id="examCancel">Cancel</button>
-        <button type="submit" class="btn mint" id="examSubmit">Add</button>
       </div>
     </form>
   </section>
@@ -448,42 +363,22 @@
 (function () {
   "use strict";
 
-  const KEY = "homework-tracker-v1";                 // 功課資料（與舊版相容）
-  const COURSE_KEY = "homework-tracker-courses-v1";  // 課程清單
-  const EXAM_KEY = "homework-tracker-exams-v1";      // 考試與檢查清單
+  const KEY = "homework-tracker-v1";                // 功課資料
+  const COURSE_KEY = "homework-tracker-courses-v1"; // 課程清單
   const DAY = 86400000;
   const NO_COURSE = "";
-  const STAGES = ["1 week before", "3 days before", "Day before", "Exam day"];
-  const TEMPLATE = [
-    ["Review lecture notes", "1 week before"],
-    ["Make a summary sheet", "1 week before"],
-    ["Do past papers", "3 days before"],
-    ["Check exam time and venue", "Day before"],
-    ["Prepare stationery", "Day before"],
-    ["Get enough sleep", "Day before"],
-  ];
 
   let items = [];
-  let courses = [];   // [{ id, name }]
-  let exams = [];     // [{ id, name, course, date, tasks: [{ id, text, stage, done }] }]
-
-  let currentPage = "homework";
+  let courses = [];          // [{ id, name }]
   let filter = "all";        // all | open | done
   let courseFilter = "all";  // all | <courseId>
   let formCourse = NO_COURSE;
-  let examFormCourse = NO_COURSE;
 
   let editingId = null;
   let editingCourseId = null;
-  let editingExamId = null;
-  let expandedExamId = null;
-  let editingTaskId = null;
-  let taskDraft = {};        // examId -> stage for the add-task row
 
   let pendingDeleteId = null;
   let pendingCourseDeleteId = null;
-  let pendingExamDeleteId = null;
-  let pendingTaskDeleteId = null;
 
   let pickerOnPick = null;
 
@@ -505,7 +400,6 @@
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
       localStorage.setItem(COURSE_KEY, JSON.stringify(courses));
-      localStorage.setItem(EXAM_KEY, JSON.stringify(exams));
     } catch (e) {
       showMsg("Couldn't save. Check your browser settings.");
     }
@@ -576,7 +470,7 @@
     if (text) msgTimer = setTimeout(() => { el.textContent = ""; }, 2800);
   }
 
-  /* ---------- 粉彩下拉選單（通用） ---------- */
+  /* ---------- 粉彩下拉選單 ---------- */
   function openPicker(title, options, current, onPick) {
     $("pickerTitle").textContent = title;
     $("optionList").innerHTML = options.map((o) => `
@@ -602,10 +496,6 @@
       html: `<span class="tag t${courseIndex(c.id) % 6}">${esc(c.name)}</span>`,
     }));
     return list;
-  }
-
-  function stageOptions() {
-    return STAGES.map((s) => ({ v: s, html: `<span class="tag stage">${esc(s)}</span>` }));
   }
 
   $("optionList").addEventListener("click", (e) => {
@@ -634,12 +524,6 @@
     $("course").textContent = label + " ▾";
   }
 
-  function renderExamFormCourse(id) {
-    examFormCourse = courseOf(id) ? id : NO_COURSE;
-    const label = courseOf(examFormCourse) ? courseOf(examFormCourse).name : "No course";
-    $("examCourse").textContent = label + " ▾";
-  }
-
   $("courseFilter").addEventListener("click", () => {
     openPicker("Filter by course", courseOptions({ all: true }), courseFilter, (v) => {
       courseFilter = v;
@@ -651,14 +535,6 @@
     openPicker("Choose a course", courseOptions({ none: true }), formCourse,
       (v) => renderCourseFormSelect(v));
   });
-  $("examCourse").addEventListener("click", () => {
-    openPicker("Choose a course", courseOptions({ none: true }), examFormCourse,
-      (v) => renderExamFormCourse(v));
-  });
-
-  /* ---------- 統計 ---------- */
-  // 統計文字已移除；保留函式以免其他呼叫處出錯
-  function updateStats() {}
 
   /* ---------- 功課清單 ---------- */
   function render() {
@@ -677,7 +553,6 @@
       list.innerHTML = `<div class="empty">${
         items.length === 0 ? "No homework yet. Tap ＋ to add your first one ✿" : "Nothing here yet ✿"
       }</div>`;
-      updateStats();
       return;
     }
 
@@ -716,7 +591,6 @@
         </div>`;
     });
     list.innerHTML = html;
-    updateStats();
   }
 
   /* ---------- 功課表單 ---------- */
@@ -749,6 +623,7 @@
     openModal();
   }
 
+  $("fabAdd").addEventListener("click", () => { resetForm(); openModal(); });
   $("cancelBtn").addEventListener("click", () => { resetForm(); closeModal(); });
   $("modal").addEventListener("click", (e) => {
     if (e.target === $("modal")) { resetForm(); closeModal(); }
@@ -812,331 +687,6 @@
 
   document.querySelectorAll("[data-filter]").forEach((b) => {
     b.addEventListener("click", () => { filter = b.dataset.filter; render(); });
-  });
-
-  /* ---------- 考試：表單 ---------- */
-  function openExamForm(id) {
-    editingExamId = id || null;
-    const ex = id ? exams.find((x) => x.id === id) : null;
-    $("examName").value = ex ? ex.name : "";
-    $("examDate").value = ex ? ex.date : "";
-    renderExamFormCourse(ex ? ex.course : NO_COURSE);
-    $("examFormTitle").textContent = ex ? "Edit exam" : "Add exam";
-    $("examSubmit").textContent = ex ? "Save" : "Add";
-    $("examModal").classList.add("open");
-  }
-
-  function closeExamForm() {
-    $("examModal").classList.remove("open");
-    editingExamId = null;
-    document.activeElement && document.activeElement.blur();
-  }
-
-  $("examCancel").addEventListener("click", closeExamForm);
-  $("examModal").addEventListener("click", (e) => {
-    if (e.target === $("examModal")) closeExamForm();
-  });
-
-  $("examForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("examName").value.trim();
-    const date = $("examDate").value;
-    if (!name) return showMsg("Please enter an exam name.");
-    if (!date || !isValidDate(date)) return showMsg("Please choose an exam date.");
-
-    if (editingExamId) {
-      const ex = exams.find((x) => x.id === editingExamId);
-      if (ex) Object.assign(ex, { name, course: examFormCourse, date });
-      showMsg("Exam saved ✿", true);
-    } else {
-      exams.push({
-        id: genId(),
-        name,
-        course: examFormCourse,
-        date,
-        tasks: TEMPLATE.map(([text, stage]) => ({ id: genId(), text, stage, done: false })),
-      });
-      showMsg("Exam added ✿", true);
-    }
-    saveAll();
-    closeExamForm();
-    renderExams();
-  });
-
-  /* ---------- 考試：列表 ---------- */
-  function examBadge(ex) {
-    const total = ex.tasks.length;
-    const doneN = ex.tasks.filter((t) => t.done).length;
-    const n = daysLeft(ex.date);
-    if (total > 0 && doneN === total && n >= 0) return { cls: "b-mint", label: "Ready ✿" };
-    if (n < 0) return { cls: "b-gray", label: "Past" };
-    if (n === 0) return { cls: "b-pink", label: "Today" };
-    if (n <= 7) return { cls: "b-peach", label: `${n} days left` };
-    return { cls: "b-lav", label: `${n} days left` };
-  }
-
-  function renderTask(t) {
-    const editing = editingTaskId === t.id;
-    const confirming = pendingTaskDeleteId === t.id;
-    const main = editing
-      ? `<input type="text" class="task-edit" maxlength="100" value="${esc(t.text)}" data-task-edit-input="${esc(t.id)}">`
-      : `<span class="text">${esc(t.text)}</span>`;
-    const stageBtn = `<button type="button" class="task-stage-btn" data-task-stage-edit="${esc(t.id)}">${esc(t.stage)} ▾</button>`;
-    const btns = editing
-      ? `<button type="button" class="btn small mint" data-task-save="${esc(t.id)}">Save</button>`
-      : `<button type="button" class="btn small blue" data-task-edit="${esc(t.id)}">Edit</button>
-         <button type="button" class="btn small pink" data-task-del="${esc(t.id)}">${confirming ? "Confirm" : "Delete"}</button>`;
-    return `
-      <div class="task ${t.done ? "done" : ""}">
-        <label class="check-wrap sm" aria-label="Mark task as done">
-          <input type="checkbox" class="check" data-task-toggle="${esc(t.id)}" ${t.done ? "checked" : ""}>
-        </label>
-        <div class="task-main">
-          ${main}
-          ${stageBtn}
-        </div>
-        <div class="task-btns">${btns}</div>
-      </div>`;
-  }
-
-  function renderChecklist(ex) {
-    let h = `<div class="checklist">`;
-    if (ex.tasks.length === 0) h += `<div class="no-courses">No tasks yet ✿</div>`;
-    STAGES.forEach((stage) => {
-      const ts = ex.tasks.filter((t) => t.stage === stage);
-      if (!ts.length) return;
-      h += `<div class="stage-h">${esc(stage)}</div>`;
-      ts.forEach((t) => { h += renderTask(t); });
-    });
-    const draft = taskDraft[ex.id] || STAGES[0];
-    h += `
-      <div class="task-add">
-        <input type="text" maxlength="100" placeholder="New task" data-task-input="${esc(ex.id)}">
-        <button type="button" class="btn small lavender" data-stage-pick="${esc(ex.id)}">${esc(draft)} ▾</button>
-        <button type="button" class="btn small mint" data-add-task="${esc(ex.id)}">Add</button>
-      </div>
-    </div>`;
-    return h;
-  }
-
-  function renderExamCard(ex) {
-    const total = ex.tasks.length;
-    const doneN = ex.tasks.filter((t) => t.done).length;
-    const pct = total ? Math.round((doneN / total) * 100) : 0;
-    const badge = examBadge(ex);
-    const open = expandedExamId === ex.id;
-    const confirmDel = pendingExamDeleteId === ex.id;
-
-    let html = `
-      <div class="exam-card" data-exam="${esc(ex.id)}">
-        <div class="exam-head" data-exam-toggle>
-          <div class="body">
-            <div class="title">${esc(ex.name)}</div>
-            <div class="meta">
-              ${courseTag(ex.course)}
-              <span>Exam ${esc(ex.date)}</span>
-            </div>
-          </div>
-          <div class="side"><span class="badge ${badge.cls}">${badge.label}</span></div>
-        </div>
-        <div class="progress"><i style="width:${pct}%"></i></div>
-        <div class="progress-text">${doneN} / ${total} done</div>`;
-
-    if (open) {
-      html += renderChecklist(ex);
-      html += `
-        <div class="exam-actions">
-          <button type="button" class="btn small blue" data-exam-edit>Edit exam</button>
-          <button type="button" class="btn small pink" data-exam-del>${confirmDel ? "Confirm" : "Delete exam"}</button>
-        </div>`;
-    }
-    return html + `</div>`;
-  }
-
-  // 重新渲染時保留尚未送出的輸入內容
-  function renderExams(opts) {
-    const keep = {};
-    document.querySelectorAll("#examList [data-task-input]").forEach((inp) => {
-      keep["add:" + inp.dataset.taskInput] = inp.value;
-    });
-    document.querySelectorAll("#examList [data-task-edit-input]").forEach((inp) => {
-      keep["edit:" + inp.dataset.taskEditInput] = inp.value;
-    });
-    if (opts && opts.clearAddFor) delete keep["add:" + opts.clearAddFor];
-
-    const box = $("examList");
-    const sorted = [...exams].sort((a, b) => a.date.localeCompare(b.date));
-    if (sorted.length === 0) {
-      box.innerHTML = `<div class="empty">No exams yet. Tap ＋ to add one ✿</div>`;
-    } else {
-      box.innerHTML = sorted.map(renderExamCard).join("");
-    }
-
-    Object.entries(keep).forEach(([k, v]) => {
-      const [kind, id] = k.split(":");
-      const sel = kind === "add"
-        ? `[data-task-input="${id}"]`
-        : `[data-task-edit-input="${id}"]`;
-      const el = box.querySelector(sel);
-      if (el) el.value = v;
-    });
-    updateStats();
-  }
-
-  function findExam(id) { return exams.find((x) => x.id === id); }
-  function findTask(ex, tid) { return ex && ex.tasks.find((t) => t.id === tid); }
-
-  $("examList").addEventListener("change", (e) => {
-    const cb = e.target.closest("[data-task-toggle]");
-    if (!cb) return;
-    const ex = findExam(cb.closest(".exam-card").dataset.exam);
-    const t = findTask(ex, cb.dataset.taskToggle);
-    if (t) { t.done = cb.checked; saveAll(); renderExams(); }
-  });
-
-  $("examList").addEventListener("click", (e) => {
-    const t = e.target;
-    const card = t.closest(".exam-card");
-    if (!card) return;
-    const exId = card.dataset.exam;
-    const ex = findExam(exId);
-    if (!ex) return;
-
-    // 展開／收合檢查清單
-    if (t.closest("[data-exam-toggle]")) {
-      expandedExamId = expandedExamId === exId ? null : exId;
-      pendingExamDeleteId = null;
-      pendingTaskDeleteId = null;
-      editingTaskId = null;
-      renderExams();
-      return;
-    }
-
-    // 編輯考試
-    if (t.closest("[data-exam-edit]")) { openExamForm(exId); return; }
-
-    // 刪除考試（兩段式確認）
-    if (t.closest("[data-exam-del]")) {
-      if (pendingExamDeleteId === exId) {
-        exams = exams.filter((x) => x.id !== exId);
-        pendingExamDeleteId = null;
-        if (expandedExamId === exId) expandedExamId = null;
-        saveAll();
-      } else {
-        pendingExamDeleteId = exId;
-      }
-      renderExams();
-      return;
-    }
-
-    // 選擇新任務的階段
-    const pick = t.closest("[data-stage-pick]");
-    if (pick) {
-      openPicker("Stage", stageOptions(), taskDraft[exId] || STAGES[0], (v) => {
-        taskDraft[exId] = v;
-        renderExams();
-      });
-      return;
-    }
-
-    // 新增任務
-    const add = t.closest("[data-add-task]");
-    if (add) {
-      const input = card.querySelector("[data-task-input]");
-      const text = input ? input.value.trim() : "";
-      if (!text) return showMsg("Please enter a task.");
-      ex.tasks.push({ id: genId(), text, stage: taskDraft[exId] || STAGES[0], done: false });
-      saveAll();
-      renderExams({ clearAddFor: exId });
-      showMsg("Task added ✿", true);
-      return;
-    }
-
-    // 修改任務文字
-    const edit = t.closest("[data-task-edit]");
-    if (edit) {
-      editingTaskId = edit.dataset.taskEdit;
-      pendingTaskDeleteId = null;
-      renderExams();
-      return;
-    }
-
-    // 儲存任務文字
-    const save = t.closest("[data-task-save]");
-    if (save) {
-      const task = findTask(ex, save.dataset.taskSave);
-      const input = card.querySelector("[data-task-edit-input]");
-      const text = input ? input.value.trim() : "";
-      if (!text) return showMsg("Task name can't be empty.");
-      if (task) task.text = text;
-      editingTaskId = null;
-      saveAll();
-      renderExams();
-      return;
-    }
-
-    // 刪除任務（兩段式確認）
-    const del = t.closest("[data-task-del]");
-    if (del) {
-      const tid = del.dataset.taskDel;
-      if (pendingTaskDeleteId === tid) {
-        ex.tasks = ex.tasks.filter((x) => x.id !== tid);
-        pendingTaskDeleteId = null;
-        saveAll();
-      } else {
-        pendingTaskDeleteId = tid;
-      }
-      renderExams();
-      return;
-    }
-
-    // 修改任務階段
-    const stageEdit = t.closest("[data-task-stage-edit]");
-    if (stageEdit) {
-      const tid = stageEdit.dataset.taskStageEdit;
-      const task = findTask(ex, tid);
-      if (!task) return;
-      openPicker("Stage", stageOptions(), task.stage, (v) => {
-        task.stage = v;
-        saveAll();
-        renderExams();
-      });
-      return;
-    }
-  });
-
-  /* ---------- 點擊其他地方取消待刪除狀態 ---------- */
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-act='delete'],[data-exam-del],[data-task-del],[data-cact='delete']")) return;
-    let homeChanged = false, examChanged = false;
-    if (pendingDeleteId) { pendingDeleteId = null; homeChanged = true; }
-    if (pendingExamDeleteId) { pendingExamDeleteId = null; examChanged = true; }
-    if (pendingTaskDeleteId) { pendingTaskDeleteId = null; examChanged = true; }
-    if (homeChanged) render();
-    if (examChanged) renderExams();
-  });
-
-  /* ---------- 分頁切換 ---------- */
-  function setPage(p) {
-    currentPage = p;
-    $("pageHome").hidden = p !== "homework";
-    $("pageExams").hidden = p !== "exams";
-    document.querySelectorAll("[data-page]").forEach((b) => {
-      b.classList.toggle("on", b.dataset.page === p);
-    });
-    $("pageTitle").textContent = p === "homework" ? "📚 Homework List" : "📝 Exam Prep";
-    $("fabAdd").setAttribute("aria-label", p === "homework" ? "Add homework" : "Add exam");
-    expandedExamId = null;
-    updateStats();
-  }
-
-  document.querySelectorAll("[data-page]").forEach((b) => {
-    b.addEventListener("click", () => setPage(b.dataset.page));
-  });
-
-  $("fabAdd").addEventListener("click", () => {
-    if (currentPage === "homework") { resetForm(); openModal(); }
-    else { openExamForm(null); }
   });
 
   /* ---------- 課程管理 ---------- */
@@ -1216,9 +766,7 @@
     renderCourseList();
     renderCourseFilter();
     renderCourseFormSelect(formCourse);
-    renderExamFormCourse(examFormCourse);
     render();
-    renderExams();
   });
 
   $("courseList").addEventListener("click", (e) => {
@@ -1240,10 +788,9 @@
 
     if (btn.dataset.cact === "delete") {
       if (pendingCourseDeleteId === id) {
-        // 刪除課程：功課與考試保留，改為 No course
+        // 刪除課程：功課保留，改為 No course
         courses = courses.filter((c) => c.id !== id);
         items.forEach((it) => { if (it.course === id) it.course = NO_COURSE; });
-        exams.forEach((ex) => { if (ex.course === id) ex.course = NO_COURSE; });
         pendingCourseDeleteId = null;
         if (editingCourseId === id) resetCourseForm();
         if (courseFilter === id) courseFilter = "all";
@@ -1251,9 +798,7 @@
         showMsg("Course deleted. Homework kept ✿", true);
         renderCourseFilter();
         renderCourseFormSelect(formCourse);
-        renderExamFormCourse(examFormCourse);
         render();
-        renderExams();
       } else {
         pendingCourseDeleteId = id;
       }
@@ -1269,7 +814,6 @@
       exportedAt: new Date().toISOString(),
       items,
       courses,
-      exams,
     }, null, 2);
   }
 
@@ -1323,8 +867,7 @@
 
     const inItems = Array.isArray(data) ? data : data.items;
     const inCourses = Array.isArray(data.courses) ? data.courses : [];
-    const inExams = Array.isArray(data.exams) ? data.exams : [];
-    if (!Array.isArray(inItems) && !inCourses.length && !inExams.length) {
+    if (!Array.isArray(inItems) && !inCourses.length) {
       return showMsg("That text isn't valid backup data.");
     }
 
@@ -1332,16 +875,16 @@
     const tally = (r) => { count[r]++; };
 
     // 1. 課程
-    inCourses.forEach((raw) => {
-      const name = String(raw && raw.name || "").trim();
-      if (!raw || !raw.id || !name) { count.skipped++; return; }
-      tally(upsert(courses, { id: String(raw.id), name: name.slice(0, 40) }));
+    inCourses.forEach((c) => {
+      const name = String((c && c.name) || "").trim();
+      if (!c || !c.id || !name) { count.skipped++; return; }
+      tally(upsert(courses, { id: String(c.id), name: name.slice(0, 40) }));
     });
 
     // 2. 功課（課程不存在時改為 No course）
     (Array.isArray(inItems) ? inItems : []).forEach((raw) => {
-      const name = String(raw && raw.name || "").trim();
-      const due = String(raw && raw.due || "");
+      const name = String((raw && raw.name) || "").trim();
+      const due = String((raw && raw.due) || "");
       if (!name || !isValidDate(due)) { count.skipped++; return; }
       const course = raw.course && courseOf(String(raw.course)) ? String(raw.course) : NO_COURSE;
       const start = raw.start && isValidDate(raw.start) ? raw.start : "";
@@ -1356,50 +899,21 @@
       }));
     });
 
-    // 3. 考試與檢查清單
-    inExams.forEach((raw) => {
-      const name = String(raw && raw.name || "").trim();
-      const date = String(raw && raw.date || "");
-      if (!name || !isValidDate(date)) { count.skipped++; return; }
-      const tasks = (Array.isArray(raw.tasks) ? raw.tasks : [])
-        .filter((t) => t && String(t.text || "").trim())
-        .map((t) => ({
-          id: t.id ? String(t.id) : genId(),
-          text: String(t.text).trim(),
-          stage: STAGES.includes(t.stage) ? t.stage : STAGES[0],
-          done: Boolean(t.done),
-        }));
-      const course = raw.course && courseOf(String(raw.course)) ? String(raw.course) : NO_COURSE;
-      tally(upsert(exams, {
-        id: raw.id ? String(raw.id) : genId(),
-        name,
-        course,
-        date,
-        tasks,
-      }));
-    });
-
     saveAll();
     closeBackup();
     renderCourseFilter();
     renderCourseFormSelect(formCourse);
-    renderExamFormCourse(examFormCourse);
     render();
-    renderExams();
     showMsg(`Restored: ${count.added} added, ${count.updated} updated, ${count.skipped} skipped ✿`, true);
   });
 
   /* ---------- 初始化 ---------- */
   items = loadList(KEY);
   courses = loadCourses();
-  exams = loadList(EXAM_KEY);
   renderCourseFilter();
   renderCourseFormSelect(NO_COURSE);
-  renderExamFormCourse(NO_COURSE);
-  setPage("homework");
   render();
-  renderExams();
-  setInterval(() => { render(); renderExams(); }, 60 * 1000);   // 跨日時自動更新
+  setInterval(render, 60 * 1000);   // 跨日時自動更新剩餘天數
 })();
 </script>
 </body>
