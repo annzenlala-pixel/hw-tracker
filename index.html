@@ -265,6 +265,15 @@
   .option .opt-label{flex:1;min-width:0}
   .option .tag{font-size:14px;padding:5px 14px}
 
+  /* 備份視窗 */
+  .backup-sec{margin-bottom:20px}
+  .backup-sec label{font-weight:700}
+  textarea.mono{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;
+    min-height:120px;margin-bottom:8px;word-break:break-all;
+  }
+  #backupBtn{flex-shrink:0}
+
   /* 上方浮動訊息 */
   .toast{
     position:fixed;top:calc(var(--safe-top) + 12px);left:50%;transform:translateX(-50%);z-index:200;
@@ -287,6 +296,7 @@
 
   <header>
     <h1 id="pageTitle">📚 Homework List</h1>
+    <button type="button" class="btn lavender small" id="backupBtn">Backup</button>
   </header>
 
   <nav class="tabs" aria-label="Pages">
@@ -392,6 +402,33 @@
       <button type="submit" class="btn mint" id="courseSubmit">Add</button>
     </form>
     <div class="course-list" id="courseList"></div>
+  </section>
+</div>
+
+<!-- 備份：複製／貼上 JSON -->
+<div class="modal-backdrop" id="backupModal">
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="backupTitle">Backup</h2>
+      <button type="button" class="link-btn" id="closeBackupBtn">Close</button>
+    </div>
+
+    <div class="backup-sec">
+      <label for="exportText">1. Copy your data</label>
+      <textarea id="exportText" class="mono" readonly></textarea>
+      <div class="actions">
+        <button type="button" class="btn mint small" id="copyBtn">Copy</button>
+      </div>
+    </div>
+
+    <div class="backup-sec">
+      <label for="importText">2. Paste backup to restore</label>
+      <textarea id="importText" class="mono" placeholder="Paste the copied text here"></textarea>
+      <div class="actions">
+        <button type="button" class="btn yellow small" id="restoreBtn">Restore</button>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -1222,6 +1259,134 @@
       }
       renderCourseList();
     }
+  });
+
+  /* ---------- 備份：複製／貼上 JSON ---------- */
+  function buildBackup() {
+    return JSON.stringify({
+      app: "homework-tracker-mobile",
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      items,
+      courses,
+      exams,
+    }, null, 2);
+  }
+
+  function openBackup() {
+    $("exportText").value = buildBackup();
+    $("importText").value = "";
+    $("backupModal").classList.add("open");
+  }
+
+  function closeBackup() {
+    $("backupModal").classList.remove("open");
+    document.activeElement && document.activeElement.blur();
+  }
+
+  $("backupBtn").addEventListener("click", openBackup);
+  $("closeBackupBtn").addEventListener("click", closeBackup);
+  $("backupModal").addEventListener("click", (e) => {
+    if (e.target === $("backupModal")) closeBackup();
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const ta = $("exportText");
+    try {
+      await navigator.clipboard.writeText(ta.value);
+      showMsg("Copied ✿", true);
+    } catch (err) {
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      showMsg(ok ? "Copied ✿" : "Press and hold the text to copy", ok);
+    }
+  });
+
+  // 依 id 合併：已存在則更新，不存在則新增
+  function upsert(list, obj) {
+    const i = list.findIndex((x) => x.id === obj.id);
+    if (i >= 0) { list[i] = obj; return "updated"; }
+    list.push(obj);
+    return "added";
+  }
+
+  $("restoreBtn").addEventListener("click", () => {
+    const raw = $("importText").value.trim();
+    if (!raw) return showMsg("Paste the backup text first.");
+
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (e) { return showMsg("That text isn't valid backup data."); }
+    if (!data || typeof data !== "object") return showMsg("That text isn't valid backup data.");
+
+    const inItems = Array.isArray(data) ? data : data.items;
+    const inCourses = Array.isArray(data.courses) ? data.courses : [];
+    const inExams = Array.isArray(data.exams) ? data.exams : [];
+    if (!Array.isArray(inItems) && !inCourses.length && !inExams.length) {
+      return showMsg("That text isn't valid backup data.");
+    }
+
+    const count = { added: 0, updated: 0, skipped: 0 };
+    const tally = (r) => { count[r]++; };
+
+    // 1. 課程
+    inCourses.forEach((raw) => {
+      const name = String(raw && raw.name || "").trim();
+      if (!raw || !raw.id || !name) { count.skipped++; return; }
+      tally(upsert(courses, { id: String(raw.id), name: name.slice(0, 40) }));
+    });
+
+    // 2. 功課（課程不存在時改為 No course）
+    (Array.isArray(inItems) ? inItems : []).forEach((raw) => {
+      const name = String(raw && raw.name || "").trim();
+      const due = String(raw && raw.due || "");
+      if (!name || !isValidDate(due)) { count.skipped++; return; }
+      const course = raw.course && courseOf(String(raw.course)) ? String(raw.course) : NO_COURSE;
+      const start = raw.start && isValidDate(raw.start) ? raw.start : "";
+      tally(upsert(items, {
+        id: raw.id ? String(raw.id) : genId(),
+        name,
+        course,
+        start,
+        due,
+        note: String(raw.note || ""),
+        done: Boolean(raw.done),
+      }));
+    });
+
+    // 3. 考試與檢查清單
+    inExams.forEach((raw) => {
+      const name = String(raw && raw.name || "").trim();
+      const date = String(raw && raw.date || "");
+      if (!name || !isValidDate(date)) { count.skipped++; return; }
+      const tasks = (Array.isArray(raw.tasks) ? raw.tasks : [])
+        .filter((t) => t && String(t.text || "").trim())
+        .map((t) => ({
+          id: t.id ? String(t.id) : genId(),
+          text: String(t.text).trim(),
+          stage: STAGES.includes(t.stage) ? t.stage : STAGES[0],
+          done: Boolean(t.done),
+        }));
+      const course = raw.course && courseOf(String(raw.course)) ? String(raw.course) : NO_COURSE;
+      tally(upsert(exams, {
+        id: raw.id ? String(raw.id) : genId(),
+        name,
+        course,
+        date,
+        tasks,
+      }));
+    });
+
+    saveAll();
+    closeBackup();
+    renderCourseFilter();
+    renderCourseFormSelect(formCourse);
+    renderExamFormCourse(examFormCourse);
+    render();
+    renderExams();
+    showMsg(`Restored: ${count.added} added, ${count.updated} updated, ${count.skipped} skipped ✿`, true);
   });
 
   /* ---------- 初始化 ---------- */
